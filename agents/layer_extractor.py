@@ -12,7 +12,7 @@ from agents.base import BaseAgent
 class LayerExtractorAgent(BaseAgent):
     """Separates input image into subject (foreground) and background layers."""
 
-    BG_REMOVAL_MODEL = "lucataco/remove-bg:95fcc2a26d3899cd6c2691c900465aaeff466285"
+    BG_REMOVAL_MODEL = "lucataco/remove-bg:95fcc2a26d3899cd6c2691c900465aaeff466285a65c14638cc5f36f34befaf1"
 
     def __init__(self, settings: Any) -> None:
         super().__init__(settings)
