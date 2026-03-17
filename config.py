@@ -8,6 +8,8 @@ import json
 class Settings(BaseSettings):
     GEMINI_API_KEY: str = ""
     ANTHROPIC_API_KEY: str = ""
+    REPLICATE_API_TOKEN: str = ""
+    SSL_VERIFY: bool = False
     OUTPUT_DIR: Path = Path("output")
     INPUT_DIR: Path = Path("input")
     SESSIONS_DIR: Path = Path("sessions")

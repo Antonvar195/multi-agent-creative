@@ -53,3 +53,29 @@ class BaseAgent(ABC):
         except Exception as exc:
             self.log(f"Gemini API (image) error: {exc}")
             raise
+
+    def _download_image(self, url: str, path: str) -> str:
+        """Download image from URL to local path, SSL verify disabled."""
+        import httpx
+        r = httpx.get(url, verify=False, timeout=60)
+        r.raise_for_status()
+        with open(path, 'wb') as f:
+            f.write(r.content)
+        return path
+
+    def _run_replicate(self, model: str, input_params: dict) -> str:
+        """Run Replicate model, return output URL."""
+        import replicate
+        from replicate.helpers import FileOutput
+        client = replicate.Client(api_token=self.settings.REPLICATE_API_TOKEN)
+        output = client.run(model, input=input_params)
+        # FileOutput has a .url attribute — return it directly
+        if isinstance(output, FileOutput):
+            return output.url
+        # List of FileOutput (e.g. image-to-image models)
+        if isinstance(output, list):
+            if output and isinstance(output[0], FileOutput):
+                return output[0].url
+            return str(output[0]) if output else ""
+        # Plain string URL
+        return str(output)
