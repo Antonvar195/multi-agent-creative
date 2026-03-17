@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
@@ -128,6 +129,7 @@ class BackgroundGeneratorAgent(BaseAgent):
             )
 
         self.log(f"FLUX prompt for {fmt_name} ({variation_type}): {prompt[:80]}...")
+        await asyncio.sleep(11)  # stay under 6 req/min rate limit
 
         output_url = self._run_replicate(
             FLUX_MODEL,

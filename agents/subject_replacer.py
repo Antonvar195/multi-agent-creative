@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 from pathlib import Path
 from typing import Any, Dict
 
@@ -113,6 +114,7 @@ class SubjectReplacerAgent(BaseAgent):
             prompt = f"Fitness subject, {colors_str} colors, white background, photorealistic"
 
         self.log(f"FLUX subject prompt for {fmt_name}: {prompt[:80]}...")
+        await asyncio.sleep(11)  # stay under 6 req/min rate limit
 
         output_url = self._run_replicate(
             FLUX_MODEL,
