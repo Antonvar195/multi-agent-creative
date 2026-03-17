@@ -1,0 +1,7 @@
+Layout configuration for creative composition.
+Format: {format_name} {width}x{height}px
+Background: {background_path}
+Headline: {headline}
+Subheadline: {subheadline}
+CTA: {cta}
+Colors: {colors}
