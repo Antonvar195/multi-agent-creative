@@ -26,7 +26,7 @@ class BaseAgent(ABC):
         self.logger.info("[%s] %s: %s", timestamp, self.__class__.__name__, message)
 
     async def _call_gemini(
-        self, prompt: str, model: str = "gemini-2.0-flash"
+        self, prompt: str, model: str = "gemini-3-flash-preview"
     ) -> str:
         try:
             genai.configure(api_key=self.settings.GEMINI_API_KEY)
@@ -42,7 +42,7 @@ class BaseAgent(ABC):
         prompt: str,
         image_data: bytes,
         mime_type: str = "image/jpeg",
-        model: str = "gemini-2.0-flash",
+        model: str = "gemini-3-flash-preview",
     ) -> str:
         try:
             genai.configure(api_key=self.settings.GEMINI_API_KEY)

@@ -30,12 +30,13 @@ class CopywriterAgent(BaseAgent):
         if analysis.winner_hypothesis:
             analysis_summary += f" Гіпотеза: {analysis.winner_hypothesis}."
 
-        prompt = self._prompt_template.format(
-            analysis=analysis_summary,
-            brief=brief.text,
-            language=brief.language,
-            tone=brief.tone,
-            count=brief.count,
+        prompt = (
+            self._prompt_template
+            .replace("{analysis}", analysis_summary)
+            .replace("{brief}", brief.text)
+            .replace("{language}", brief.language)
+            .replace("{tone}", brief.tone)
+            .replace("{count}", str(brief.count))
         )
 
         raw = await self._call_gemini(prompt)
